@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Oswald', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  --color-cream: #f2efe8;
+  --color-ivory: #e8e4db;
+  --color-charcoal: #1f1f1f;
+  --color-wash-black: #0a0a0a;
+  --color-soft-gray: #6f6e6b;
+  --color-mist: #b8aea0;
+
+  --tracking-editorial: 0.35em;
+  --tracking-tight-display: -0.02em;
+}
+
+@layer base {
+  html {
+    @apply bg-wash-black text-cream antialiased;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply m-0 min-h-dvh overflow-x-hidden font-serif text-base font-normal;
+  }
+
+  ::selection {
+    @apply bg-mist/40 text-wash-black;
+  }
+}
+
+@layer utilities {
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mask-linear-fade {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+}
